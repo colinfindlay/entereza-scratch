@@ -1,0 +1,48 @@
+name: Client 360 with Alts
+sources:
+- Alternative Investments
+- Core Banking
+- Portfolio Management
+restApiEnabled: true
+graphqlEnabled: false
+freshness: DAILY
+schemaSnapshot:
+- name: client_ref
+  type: varchar
+- name: client_name
+  type: varchar
+- name: tier
+  type: varchar
+- name: risk_profile
+  type: integer
+- name: rm_name
+  type: varchar
+- name: aum_chf
+  type: "decimal(15,2)"
+- name: liquid_portfolios
+  type: bigint
+- name: liquid_positions
+  type: bigint
+- name: liquid_market_value
+  type: "decimal(38,10)"
+- name: alt_fund_count
+  type: bigint
+- name: total_committed_usd
+  type: double
+- name: total_called_usd
+  type: double
+- name: client_alts_nav_usd
+  type: double
+- name: avg_irr
+  type: double
+- name: avg_tvpi
+  type: double
+- name: alt_strategies
+  type: varchar
+materialisedTiers:
+- tierType: LOCAL
+  schedule: DAILY
+  strategy: FULL_REFRESH
+- tierType: ICEBERG
+  schedule: DAILY
+  strategy: FULL_REFRESH

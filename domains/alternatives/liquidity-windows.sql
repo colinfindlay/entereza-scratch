@@ -1,0 +1,10 @@
+SELECT
+  fund_ref,
+  window_type,
+  frequency,
+  next_window_date,
+  lock_up_remaining_days,
+  max_redemption_pct,
+  is_gated
+FROM
+  alternative_investments.default.liquidity_windows

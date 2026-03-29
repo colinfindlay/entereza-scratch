@@ -1,0 +1,18 @@
+SELECT
+  fund_ref,
+  isin,
+  fund_name,
+  strategy,
+  vintage_year,
+  currency,
+  committed_usd,
+  called_usd,
+  distributed_usd,
+  current_nav_usd,
+  irr,
+  tvpi,
+  dpi,
+  status,
+  as_of_date
+FROM
+  alternative_investments.default.fund_positions

@@ -1,0 +1,22 @@
+name: Client Sanctions Screening Results
+description: "This dataset contains the complete history of sanctions screening checks\
+  \ performed on banking clients against regulatory watchlists. Each record documents\
+  \ a screening event, including the client information (name and tier), the specific\
+  \ sanctions list checked, screening timestamp, match details (whether a match was\
+  \ found, match score, and matched name), and clearance status with approver information.\
+  \ Use this dataset to audit compliance screening activities, identify clients with\
+  \ sanctions matches, track clearance workflows, and generate regulatory compliance\
+  \ reports."
+sources:
+- Compliance
+- Core Banking
+restApiEnabled: false
+graphqlEnabled: false
+freshness: REAL_TIME
+materialisedTiers:
+- tierType: LOCAL
+  schedule: DAILY
+  strategy: FULL_REFRESH
+- tierType: ICEBERG
+  schedule: DAILY
+  strategy: FULL_REFRESH

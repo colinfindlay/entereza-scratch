@@ -1,0 +1,21 @@
+name: High-Risk and PEP Client Compliance
+description: "This dataset identifies clients requiring enhanced compliance oversight,\
+  \ combining the most recent KYC (Know Your Customer) assessments with politically\
+  \ exposed person (PEP) flags. It includes clients classified as HIGH or VERY_HIGH\
+  \ risk, as well as those flagged as PEPs, along with their profile information (tier,\
+  \ assets under management, relationship manager), current risk ratings, KYC outcomes,\
+  \ and next review dates. Use this data for compliance monitoring, regulatory reporting,\
+  \ enhanced due diligence reviews, and risk management prioritization."
+sources:
+- Compliance
+- Core Banking
+restApiEnabled: false
+graphqlEnabled: false
+freshness: REAL_TIME
+materialisedTiers:
+- tierType: LOCAL
+  schedule: DAILY
+  strategy: FULL_REFRESH
+- tierType: ICEBERG
+  schedule: DAILY
+  strategy: FULL_REFRESH

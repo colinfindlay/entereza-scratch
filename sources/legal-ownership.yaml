@@ -1,0 +1,9 @@
+name: Legal Ownership
+type: ORACLE
+storageClass: TRANSACTIONAL
+config:
+  host: host.docker.internal
+  port: 1521
+  password: "${LEGAL_OWNERSHIP_PASSWORD}"
+  username: bank_owner
+  serviceName: BANKDB

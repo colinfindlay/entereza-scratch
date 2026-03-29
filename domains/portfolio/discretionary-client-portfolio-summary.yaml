@@ -1,0 +1,23 @@
+name: Discretionary Client Portfolio Summary
+description: "This dataset provides a consolidated view of discretionary investment\
+  \ mandates, combining client information, mandate terms, and real-time portfolio\
+  \ valuations. Each row represents a client with active discretionary management,\
+  \ including their assets under management (AUM), investment policy, fee structure,\
+  \ benchmark, number of open positions, and current portfolio market value calculated\
+  \ using the latest available security prices. This dataset is typically used for\
+  \ portfolio performance reporting, fee calculations, mandate compliance monitoring,\
+  \ and client relationship management."
+sources:
+- Core Banking
+- Legal Ownership
+- Portfolio Management
+restApiEnabled: false
+graphqlEnabled: false
+freshness: REAL_TIME
+materialisedTiers:
+- tierType: ICEBERG
+  schedule: DAILY
+  strategy: FULL_REFRESH
+- tierType: LOCAL
+  schedule: DAILY
+  strategy: FULL_REFRESH

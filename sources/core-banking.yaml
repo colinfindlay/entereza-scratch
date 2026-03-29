@@ -1,0 +1,10 @@
+name: Core Banking
+type: POSTGRES
+storageClass: TRANSACTIONAL
+config:
+  host: host.docker.internal
+  port: 5437
+  sslMode: disable
+  database: core_banking
+  password: "${CORE_BANKING_PASSWORD}"
+  username: cb_user

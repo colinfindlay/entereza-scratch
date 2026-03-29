@@ -1,0 +1,73 @@
+name: Active Clients
+sources:
+- Core Banking
+restApiEnabled: true
+graphqlEnabled: true
+freshness: REAL_TIME
+schemaSnapshot:
+- name: client_ref
+  type: varchar
+  description: "Unique identifier assigned to each client within the core banking\
+    \ system, used to reference and link client records across systems. Treated as\
+    \ internal as it is a system-generated key not intended for public exposure."
+  sensitivity: INTERNAL
+- name: full_name
+  type: varchar
+  description: "The client's full name, concatenated from first and last name fields\
+    \ held in core banking. This directly identifies an individual and constitutes\
+    \ personal data."
+  sensitivity: PII
+- name: tier
+  type: varchar
+  description: "Client segmentation tier indicating the service or relationship level\
+    \ assigned to the client (e.g., Standard, Premium, Private). Used internally for\
+    \ relationship management and product eligibility."
+  sensitivity: INTERNAL
+- name: risk_profile
+  type: integer
+  description: "Numeric score or category representing the client's assessed investment\
+    \ risk appetite, derived from suitability profiling. This is sensitive client-specific\
+    \ financial data used in regulated advisory processes."
+  sensitivity: CONFIDENTIAL
+- name: rm_name
+  type: varchar
+  description: "Full name of the Relationship Manager assigned to the client. This\
+    \ identifies an internal employee and links them to specific client relationships,\
+    \ constituting PII for the employee."
+  sensitivity: PII
+- name: nationality
+  type: varchar
+  description: "The client's nationality as recorded in core banking, typically based\
+    \ on passport or legal documentation. This is personal data that can contribute\
+    \ to identifying or profiling an individual."
+  sensitivity: PII
+- name: domicile
+  type: varchar
+  description: The country or jurisdiction in which the client is legally domiciled
+    for regulatory and tax purposes. This is personal data tied to an identifiable
+    individual and relevant to regulatory compliance.
+  sensitivity: PII
+- name: aum_chf
+  type: "decimal(15,2)"
+  description: "Total Assets Under Management for the client, expressed in Swiss Francs.\
+    \ This is highly sensitive financial information specific to an individual client\
+    \ and is not for public disclosure."
+  sensitivity: CONFIDENTIAL
+- name: onboarded_at
+  type: date
+  description: The date on which the client was formally onboarded onto the platform.
+    This is an internal operational timestamp linked to an individual client record.
+  sensitivity: INTERNAL
+- name: kyc_status
+  type: varchar
+  description: "Derived status indicating the current state of the client's Know Your\
+    \ Customer review cycle, with values of OVERDUE, DUE_SOON, or CURRENT. This is\
+    \ sensitive compliance metadata used internally for regulatory risk management."
+  sensitivity: INTERNAL
+materialisedTiers:
+- tierType: LOCAL
+  schedule: DAILY
+  strategy: FULL_REFRESH
+- tierType: ICEBERG
+  schedule: DAILY
+  strategy: FULL_REFRESH

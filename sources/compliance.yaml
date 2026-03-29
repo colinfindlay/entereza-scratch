@@ -1,0 +1,10 @@
+name: Compliance
+type: SQL_SERVER
+storageClass: TRANSACTIONAL
+config:
+  host: host.docker.internal
+  port: 1433
+  database: ComplianceDB
+  password: "${COMPLIANCE_PASSWORD}"
+  username: SA
+  trustServerCertificate: true

@@ -1,0 +1,10 @@
+name: Portfolio Management
+type: POSTGRES
+storageClass: TRANSACTIONAL
+config:
+  host: host.docker.internal
+  port: 5438
+  sslMode: disable
+  database: portfolio
+  password: "${PORTFOLIO_MANAGEMENT_PASSWORD}"
+  username: pms_user
