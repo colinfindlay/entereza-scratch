@@ -1,0 +1,76 @@
+name: Active Corporate Actions
+description: "This dataset contains corporate action events that have been announced\
+  \ or confirmed, including dividends, splits, mergers, and other corporate events.\
+  \ Each record identifies the instrument involved, event type, key dates (ex-date\
+  \ and pay-date), and financial details such as gross amount and currency. This data\
+  \ is essential for portfolio accounting, compliance tracking, and understanding\
+  \ upcoming corporate events that may impact security holdings."
+sources:
+- Corporate Actions
+- Portfolio Management
+restApiEnabled: true
+graphqlEnabled: true
+freshness: REAL_TIME
+schemaSnapshot:
+- name: ca_ref
+  type: varchar(20)
+  description: "Unique reference identifier for a corporate action event, used internally\
+    \ to track and reconcile actions across systems. Serves as the primary key for\
+    \ a corporate action record."
+  sensitivity: INTERNAL
+- name: instrument_name
+  type: varchar
+  description: Human-readable name of the financial instrument (e.g. company or bond
+    name) associated with the corporate action. Derived from the instruments reference
+    data via ISIN lookup.
+  sensitivity: PUBLIC
+- name: event_type
+  type: varchar(30)
+  description: "Classifies the type of corporate action event, such as dividend, stock\
+    \ split, merger, or rights issue. Used to drive downstream processing logic and\
+    \ portfolio management workflows."
+  sensitivity: INTERNAL
+- name: status
+  type: varchar(20)
+  description: "Indicates the current lifecycle status of the corporate action, filtered\
+    \ here to only active states (ANNOUNCED or CONFIRMED). Drives operational decision-making\
+    \ for portfolio managers."
+  sensitivity: INTERNAL
+- name: ex_date
+  type: date
+  description: "The ex-dividend or ex-entitlement date, after which buyers of the\
+    \ instrument are no longer entitled to the corporate action benefit. A key date\
+    \ for portfolio valuation and trade settlement."
+  sensitivity: PUBLIC
+- name: pay_date
+  type: date
+  description: The date on which the corporate action proceeds (e.g. cash dividend)
+    are scheduled to be paid to eligible holders. Used for cash flow forecasting and
+    settlement processing.
+  sensitivity: PUBLIC
+- name: gross_amount
+  type: "decimal(12,6)"
+  description: "The gross monetary amount per share or unit associated with the corporate\
+    \ action event, before any taxes or fees are applied. Considered sensitive as\
+    \ it may reflect non-public financial details prior to public announcement confirmation."
+  sensitivity: CONFIDENTIAL
+- name: currency
+  type: char(3)
+  description: "ISO 4217 three-character currency code indicating the currency in\
+    \ which the gross amount is denominated (e.g. USD, GBP, EUR)."
+  sensitivity: PUBLIC
+materialisedTiers:
+- tierType: ICEBERG
+  schedule: DAILY
+  strategy: FULL_REFRESH
+- tierType: LOCAL
+  schedule: DAILY
+  strategy: FULL_REFRESH
+- tierType: LOCAL
+  regionName: EMEA
+  schedule: DAILY
+  strategy: FULL_REFRESH
+- tierType: ICEBERG
+  regionName: EMEA
+  schedule: DAILY
+  strategy: FULL_REFRESH

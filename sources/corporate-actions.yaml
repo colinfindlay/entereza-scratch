@@ -1,0 +1,11 @@
+name: Corporate Actions
+type: POSTGRES
+storageClass: TRANSACTIONAL
+authMethod: password
+config:
+  port: 5439
+  sslMode: disable
+  host: host.docker.internal
+  database: corporate_actions
+  username: ca_user
+  password: "${CORPORATE_ACTIONS_PASSWORD}"

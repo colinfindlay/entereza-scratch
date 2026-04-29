@@ -1,0 +1,74 @@
+name: Client 360
+sources:
+- Core Banking
+- Portfolio Management
+restApiEnabled: true
+graphqlEnabled: true
+freshness: REAL_TIME
+schemaSnapshot:
+- name: client_ref
+  type: varchar
+  description: Unique internal identifier assigned to each client in the core banking
+    system. Used as the primary key to join client records across systems.
+  sensitivity: INTERNAL
+- name: full_name
+  type: varchar
+  description: "Full display name of the client, derived by concatenating first and\
+    \ last name from the core banking clients table. Directly identifies a natural\
+    \ person."
+  sensitivity: PII
+- name: tier
+  type: varchar
+  description: "Client segmentation tier indicating the service or relationship level\
+    \ assigned to the client (e.g. Retail, Premium, Private). Used for internal classification\
+    \ and service differentiation."
+  sensitivity: INTERNAL
+- name: risk_profile
+  type: integer
+  description: Numeric score or category representing the client's assessed investment
+    risk tolerance as held in the core banking system. Used to guide suitability of
+    financial products offered to the client.
+  sensitivity: CONFIDENTIAL
+- name: rm_name
+  type: varchar
+  description: Full name of the Relationship Manager responsible for managing the
+    client's account. Identifies an internal employee linked to a specific client
+    relationship.
+  sensitivity: PII
+- name: aum_chf
+  type: "decimal(15,2)"
+  description: "Total Assets Under Management for the client expressed in Swiss Francs,\
+    \ sourced from the core banking system. Represents a key financial metric reflecting\
+    \ the client's overall wealth held at the institution."
+  sensitivity: CONFIDENTIAL
+- name: total_accounts
+  type: bigint
+  description: Count of distinct bank accounts held by the client across all account
+    types in the core banking system. Provides a summary of the client's account breadth.
+  sensitivity: INTERNAL
+- name: chf_cash_balance
+  type: "decimal(38,2)"
+  description: Aggregated cash balance held in CHF-denominated cash accounts for the
+    client at the time of extraction. Reflects the client's liquid CHF cash position
+    across all eligible accounts.
+  sensitivity: CONFIDENTIAL
+- name: portfolios
+  type: bigint
+  description: Count of distinct investment portfolios associated with the client
+    in the portfolio management system. Indicates the number of separately managed
+    portfolio mandates the client holds.
+  sensitivity: INTERNAL
+- name: mandate_type
+  type: varchar
+  description: "Type of investment mandate governing the client's portfolio management\
+    \ arrangement (e.g. Discretionary, Advisory, Execution-Only), derived as the maximum\
+    \ value where multiple portfolios exist. Describes the nature of the investment\
+    \ management relationship."
+  sensitivity: CONFIDENTIAL
+materialisedTiers:
+- tierType: LOCAL
+  schedule: DAILY
+  strategy: FULL_REFRESH
+- tierType: ICEBERG
+  schedule: DAILY
+  strategy: FULL_REFRESH

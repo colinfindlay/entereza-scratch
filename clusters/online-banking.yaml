@@ -1,0 +1,4 @@
+name: Online Banking
+type: CONSUMER
+dataSets:
+- Account Balances
