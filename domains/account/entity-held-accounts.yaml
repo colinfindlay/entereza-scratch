@@ -1,0 +1,14 @@
+name: Entity Held Accounts
+sources:
+- Core Banking
+- Legal Ownership
+restApiEnabled: false
+graphqlEnabled: false
+freshness: REAL_TIME
+materialisedTiers:
+- tierType: LOCAL
+  schedule: DAILY
+  strategy: FULL_REFRESH
+- tierType: ICEBERG
+  schedule: DAILY
+  strategy: FULL_REFRESH

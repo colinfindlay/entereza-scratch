@@ -1,0 +1,17 @@
+name: Illiquidity Monitor
+description: Shows every client-fund pair with its redemption terms. Sort by lock_up_remaining_days
+  DESC surfaces the most illiquid positions first — useful for conversations ahead
+  of a client liquidity event.
+sources:
+- Alternative Investments
+- Core Banking
+restApiEnabled: false
+graphqlEnabled: false
+freshness: DAILY
+materialisedTiers:
+- tierType: ICEBERG
+  schedule: DAILY
+  strategy: FULL_REFRESH
+- tierType: LOCAL
+  schedule: DAILY
+  strategy: FULL_REFRESH

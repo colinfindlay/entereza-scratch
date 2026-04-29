@@ -1,0 +1,7 @@
+name: Order Management
+type: MONGODB
+storageClass: TRANSACTIONAL
+config:
+  port: 27017
+  authSource: admin
+  connectionString: "${ORDER_MANAGEMENT_CONNECTION_STRING}"

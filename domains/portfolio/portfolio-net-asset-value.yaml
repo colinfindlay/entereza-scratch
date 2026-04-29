@@ -1,0 +1,13 @@
+name: Portfolio Net Asset Value
+sources:
+- Portfolio Management
+restApiEnabled: false
+graphqlEnabled: false
+freshness: REAL_TIME
+materialisedTiers:
+- tierType: LOCAL
+  schedule: DAILY
+  strategy: FULL_REFRESH
+- tierType: ICEBERG
+  schedule: DAILY
+  strategy: FULL_REFRESH

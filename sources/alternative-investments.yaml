@@ -1,0 +1,69 @@
+name: Alternative Investments
+type: S3_PARQUET
+storageClass: ANALYTICAL
+config:
+  bucket: alt-investments
+  region: us-east-1
+  endpoint: http://host.docker.internal:9000
+  accessKeyId: minioadmin
+  pathStyleAccess: true
+  secretAccessKey: "${ALTERNATIVE_INVESTMENTS_SECRET_ACCESS_KEY}"
+  schemaRegistrationSql: |
+    CREATE SCHEMA IF NOT EXISTS default;
+
+    CREATE TABLE IF NOT EXISTS default.client_fund_holdings (
+      client_ref VARCHAR,
+      fund_ref VARCHAR,
+      share_class VARCHAR,
+      commitment_usd DOUBLE,
+      called_usd DOUBLE,
+      subscription_date VARCHAR
+    ) WITH (
+      external_location = 's3://alt-investments/client_fund_holdings/',
+      format = 'PARQUET'
+    );
+
+    CREATE TABLE IF NOT EXISTS default.fund_positions (
+      fund_ref VARCHAR,
+      isin VARCHAR,
+      fund_name VARCHAR,
+      strategy VARCHAR,
+      vintage_year BIGINT,
+      currency VARCHAR,
+      committed_usd DOUBLE,
+      called_usd DOUBLE,
+      distributed_usd DOUBLE,
+      current_nav_usd DOUBLE,
+      irr DOUBLE,
+      tvpi DOUBLE,
+      dpi DOUBLE,
+      status VARCHAR,
+      as_of_date VARCHAR
+    ) WITH (
+      external_location = 's3://alt-investments/fund_positions/',
+      format = 'PARQUET'
+    );
+
+    CREATE TABLE IF NOT EXISTS default.liquidity_windows (
+      fund_ref VARCHAR,
+      window_type VARCHAR,
+      frequency VARCHAR,
+      next_window_date VARCHAR,
+      lock_up_remaining_days BIGINT,
+      max_redemption_pct DOUBLE,
+      is_gated BOOLEAN
+    ) WITH (
+      external_location = 's3://alt-investments/liquidity_windows/',
+      format = 'PARQUET'
+    );
+
+    CREATE TABLE IF NOT EXISTS default.nav_history (
+      fund_ref VARCHAR,
+      nav_date VARCHAR,
+      nav_per_unit DOUBLE,
+      total_nav_usd DOUBLE,
+      unit_count DOUBLE
+    ) WITH (
+      external_location = 's3://alt-investments/nav_history/',
+      format = 'PARQUET'
+    );
